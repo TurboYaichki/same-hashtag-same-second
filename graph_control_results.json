@@ -1,0 +1,954 @@
+{
+  "observed": {
+    "repeated_sync": {
+      "raw_matches": 3,
+      "episodes": 3
+    },
+    "shared_news": {
+      "raw_matches": 9,
+      "episodes": 1
+    },
+    "independent": {
+      "raw_matches": 0,
+      "episodes": 0
+    }
+  },
+  "controls": [
+    {
+      "offset_seconds": {
+        "independent-a": -75,
+        "independent-b": -163,
+        "news-a": -38,
+        "news-b": 93,
+        "sync-a": -216,
+        "sync-b": -203
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 180,
+        "independent-b": 34,
+        "news-a": -192,
+        "news-b": -53,
+        "sync-a": 58,
+        "sync-b": -211
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 225,
+        "independent-b": 19,
+        "news-a": -131,
+        "news-b": -221,
+        "sync-a": -196,
+        "sync-b": -18
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 1,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -26,
+        "independent-b": -205,
+        "news-a": -117,
+        "news-b": -194,
+        "sync-a": 42,
+        "sync-b": -23
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 3,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -210,
+        "independent-b": 183,
+        "news-a": 49,
+        "news-b": -177,
+        "sync-a": -126,
+        "sync-b": 82
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 81,
+        "independent-b": 58,
+        "news-a": -209,
+        "news-b": 55,
+        "sync-a": 59,
+        "sync-b": -37
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -215,
+        "independent-b": -127,
+        "news-a": -217,
+        "news-b": 45,
+        "sync-a": 199,
+        "sync-b": -172
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -92,
+        "independent-b": -26,
+        "news-a": -167,
+        "news-b": 36,
+        "sync-a": -180,
+        "sync-b": 52
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -83,
+        "independent-b": 46,
+        "news-a": 177,
+        "news-b": 109,
+        "sync-a": -148,
+        "sync-b": -188
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 3,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 57,
+        "independent-b": 52,
+        "news-a": 87,
+        "news-b": -144,
+        "sync-a": -50,
+        "sync-b": -191
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 40,
+        "independent-b": 124,
+        "news-a": -208,
+        "news-b": 48,
+        "sync-a": -210,
+        "sync-b": 76
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -135,
+        "independent-b": 14,
+        "news-a": 108,
+        "news-b": 32,
+        "sync-a": -22,
+        "sync-b": 157
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 3,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -80,
+        "independent-b": -2,
+        "news-a": 59,
+        "news-b": 232,
+        "sync-a": -8,
+        "sync-b": -55
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -87,
+        "independent-b": -113,
+        "news-a": 166,
+        "news-b": -148,
+        "sync-a": 117,
+        "sync-b": 159
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -116,
+        "independent-b": -199,
+        "news-a": 54,
+        "news-b": -87,
+        "sync-a": 28,
+        "sync-b": 13
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 208,
+        "independent-b": -65,
+        "news-a": 133,
+        "news-b": -11,
+        "sync-a": -93,
+        "sync-b": 71
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -203,
+        "independent-b": -180,
+        "news-a": 22,
+        "news-b": -26,
+        "sync-a": -156,
+        "sync-b": 147
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 6,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -65,
+        "independent-b": -163,
+        "news-a": 237,
+        "news-b": 10,
+        "sync-a": -25,
+        "sync-b": -220
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 102,
+        "independent-b": -201,
+        "news-a": 151,
+        "news-b": 45,
+        "sync-a": 53,
+        "sync-b": 164
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 208,
+        "independent-b": 178,
+        "news-a": -80,
+        "news-b": -66,
+        "sync-a": 115,
+        "sync-b": -61
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 9,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 64,
+        "independent-b": 14,
+        "news-a": 56,
+        "news-b": 168,
+        "sync-a": -7,
+        "sync-b": -205
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 190,
+        "independent-b": -193,
+        "news-a": -102,
+        "news-b": 2,
+        "sync-a": 116,
+        "sync-b": 100
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -207,
+        "independent-b": -209,
+        "news-a": 134,
+        "news-b": 119,
+        "sync-a": -82,
+        "sync-b": 91
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 9,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 55,
+        "independent-b": 108,
+        "news-a": 180,
+        "news-b": -12,
+        "sync-a": -95,
+        "sync-b": 126
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -43,
+        "independent-b": 214,
+        "news-a": 102,
+        "news-b": -63,
+        "sync-a": -229,
+        "sync-b": -4
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -59,
+        "independent-b": -154,
+        "news-a": 72,
+        "news-b": -181,
+        "sync-a": 12,
+        "sync-b": -210
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -129,
+        "independent-b": 153,
+        "news-a": -93,
+        "news-b": -174,
+        "sync-a": 138,
+        "sync-b": -114
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 3,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -37,
+        "independent-b": -40,
+        "news-a": 229,
+        "news-b": 206,
+        "sync-a": 14,
+        "sync-b": -199
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 9,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -155,
+        "independent-b": -11,
+        "news-a": -35,
+        "news-b": 41,
+        "sync-a": -98,
+        "sync-b": 212
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 1,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -170,
+        "independent-b": 179,
+        "news-a": -20,
+        "news-b": 202,
+        "sync-a": 41,
+        "sync-b": -98
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 121,
+        "independent-b": -28,
+        "news-a": -57,
+        "news-b": 109,
+        "sync-a": 212,
+        "sync-b": -46
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -122,
+        "independent-b": -163,
+        "news-a": -198,
+        "news-b": -150,
+        "sync-a": -163,
+        "sync-b": -122
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 6,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 97,
+        "independent-b": -121,
+        "news-a": -234,
+        "news-b": 8,
+        "sync-a": 185,
+        "sync-b": 61
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -147,
+        "independent-b": -106,
+        "news-a": -96,
+        "news-b": -238,
+        "sync-a": -166,
+        "sync-b": -26
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 33,
+        "independent-b": -51,
+        "news-a": 72,
+        "news-b": 49,
+        "sync-a": -77,
+        "sync-b": -176
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 9,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 113,
+        "independent-b": 199,
+        "news-a": 23,
+        "news-b": 76,
+        "sync-a": 95,
+        "sync-b": 106
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 6,
+          "episodes": 1
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 138,
+        "independent-b": -213,
+        "news-a": -7,
+        "news-b": 220,
+        "sync-a": 205,
+        "sync-b": 159
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": 207,
+        "independent-b": 108,
+        "news-a": 168,
+        "news-b": 46,
+        "sync-a": -40,
+        "sync-b": -37
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 3,
+          "episodes": 3
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    },
+    {
+      "offset_seconds": {
+        "independent-a": -36,
+        "independent-b": -39,
+        "news-a": -187,
+        "news-b": 6,
+        "sync-a": 84,
+        "sync-b": -35
+      },
+      "scores": {
+        "repeated_sync": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "shared_news": {
+          "raw_matches": 0,
+          "episodes": 0
+        },
+        "independent": {
+          "raw_matches": 0,
+          "episodes": 0
+        }
+      }
+    }
+  ]
+}
