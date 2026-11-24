@@ -2,12 +2,12 @@
 
 Рабочий срок — 48 часов. Роли можно поменять по навыкам участников.
 
-| Направление | Владелец | Первый результат |
+| Направление | Владелец и задачи | Первый результат |
 | --- | --- | --- |
-| Интерфейс и интеграция | Участник 1 | Загрузка файла, фильтры, граф и просмотр постов |
-| Импорт данных | Участник 2 | Загрузчик выгрузки и небольшой синтетический пример |
-| Поиск совпадений | Участник 3 | Пары похожих постов разных каналов с разницей во времени |
-| Оценка связей и проверка | Участник 4 | Граф связей, контрольные сценарии и результаты сравнения |
+| Интерфейс и интеграция | 0kura018 · [#10](https://github.com/TurboYaichki/same-hashtag-same-second/issues/10), [#11](https://github.com/TurboYaichki/same-hashtag-same-second/issues/11), [#12](https://github.com/TurboYaichki/same-hashtag-same-second/issues/12) | Загрузка файла, фильтры, граф и просмотр постов |
+| Импорт данных | DefaultMan667 · [#1](https://github.com/TurboYaichki/same-hashtag-same-second/issues/1), [#2](https://github.com/TurboYaichki/same-hashtag-same-second/issues/2), [#3](https://github.com/TurboYaichki/same-hashtag-same-second/issues/3) | Загрузчик выгрузки и небольшой синтетический пример |
+| Поиск совпадений | ReiurtyL · [#4](https://github.com/TurboYaichki/same-hashtag-same-second/issues/4), [#5](https://github.com/TurboYaichki/same-hashtag-same-second/issues/5), [#6](https://github.com/TurboYaichki/same-hashtag-same-second/issues/6) | Пары похожих постов разных каналов с разницей во времени |
+| Оценка связей и проверка | Четвёртый участник · [#7](https://github.com/TurboYaichki/same-hashtag-same-second/issues/7), [#8](https://github.com/TurboYaichki/same-hashtag-same-second/issues/8), [#9](https://github.com/TurboYaichki/same-hashtag-same-second/issues/9) | Граф связей, контрольные сценарии и результаты сравнения |
 
 ## Задачи
 
