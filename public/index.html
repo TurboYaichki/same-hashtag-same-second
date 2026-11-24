@@ -32,7 +32,13 @@
     <section class="results" id="results" hidden aria-label="Результаты анализа">
       <section class="panel graph-panel">
         <h2>Граф каналов</h2>
-        <p class="hint">Выберите ребро на графе или пару в списке. Толщина ребра отражает балл.</p>
+        <p class="hint">Выберите ребро на графе или пару в списке. Толщина ребра отражает выбранную оценку.</p>
+        <label class="ranking">Оценивать связи
+          <select id="ranking">
+            <option value="score">По весу независимых эпизодов</option>
+            <option value="pairs">По числу пар постов</option>
+          </select>
+        </label>
         <button id="export" type="button" class="secondary">Скачать результаты JSON</button>
         <p id="empty" hidden></p>
         <canvas id="graph" role="img" aria-label="Граф совпадений между каналами"></canvas>

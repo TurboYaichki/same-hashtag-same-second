@@ -61,6 +61,11 @@ test('demo ranks recurring synchronization above a widespread forwarded news ite
   assert.equal(links[0].episode_count, 3);
   assert.equal(links[0].dates.length, 3);
   assert.equal(links[0].score, 3);
+  assert.equal(links[0].episodes.flatMap(episode => episode.matches).length, 4);
+  const sharedNews = links.find(link => link.channels.join('/') === 'Вечерний выпуск/Утренний дайджест');
+  assert.equal(sharedNews.episodes[0].matches.length, 9);
+  assert.equal(sharedNews.episode_count, 1);
+  assert.equal(sharedNews.score, 0.25);
   assert.ok(links.slice(1).every(link => link.episode_count === 1 && link.score === 0.25));
   assert.ok(links.every(link => link.channels.every(channel => !['Садовый календарь', 'Шахматный клуб'].includes(channel))));
 });
