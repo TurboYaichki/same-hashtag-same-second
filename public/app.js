@@ -3,6 +3,8 @@ import { readPosts } from '/src/import.js';
 
 const get = id => document.getElementById(id);
 const form = get('controls');
+const fileInput = get('file');
+const analyzeButton = get('analyze');
 const canvas = get('graph');
 const context = canvas.getContext('2d');
 const decimal = new Intl.NumberFormat('ru', { maximumFractionDigits: 3 });
@@ -13,6 +15,7 @@ const time = value => dateFormat.format(new Date(value)) + ' UTC';
 const title = link => link.channels.join(' ↔ ');
 let result;
 let analysisSettings;
+let demoLoaded = false;
 let visibleLinks = [];
 let selectedKey;
 let segments = [];
@@ -46,7 +49,12 @@ function postCard(post, forwardedFrom) {
 function matchCard(match) {
   const card = element('article', '', 'match');
   const { evidence } = match;
-  card.append(element('h3', 'Сходство ' + decimal.format(match.similarity * 100) + '% · Δ ' + decimal.format(match.delta_seconds) + ' с'));
+  const heading = element('div', '', 'match-heading');
+  heading.append(
+    element('h3', 'Сходство ' + decimal.format(match.similarity * 100) + '%'),
+    element('span', 'Разница ' + decimal.format(match.delta_seconds) + ' с', 'match-time')
+  );
+  card.append(heading);
   card.append(element('p', 'Признаки совпадения · общие слова: ' + evidence.shared_terms.join(', '), 'meta'));
   if (evidence.shared_hashtags.length) {
     card.append(element('p', 'Общие хештеги · ' + evidence.shared_hashtags.join(', '), 'meta'));
@@ -65,9 +73,19 @@ function showDetails(link) {
   details.hidden = !link;
   details.replaceChildren();
   if (!link) return;
-  const summary = 'Пар постов · ' + link.pairCount + '    |    Независимых эпизодов · ' + link.episode_count + '    |    Дней UTC · ' + link.dates.length +
-    '    |    Балл связи · ' + decimal.format(link.score);
-  details.append(element('h2', title(link)), element('p', summary, 'meta'));
+  details.append(element('p', 'Выбранная связь', 'detail-label'), element('h2', title(link)));
+  const metrics = element('dl', '', 'detail-metrics');
+  for (const [label, value] of [
+    ['Пары постов', link.pairCount],
+    ['Эпизоды', link.episode_count],
+    ['Дни, UTC', link.dates.length],
+    ['Балл связи', link.score]
+  ]) {
+    const metric = element('div');
+    metric.append(element('dt', label), element('dd', decimal.format(value)));
+    metrics.append(metric);
+  }
+  details.append(metrics);
   details.append(element('p', 'Балл суммирует веса эпизодов. У массовой новости и пересылок из общего источника вес ниже. Совпадения служат сигналом для ручной проверки.', 'hint'));
   const timeline = element('ol', '', 'timeline');
   for (const [index, episode] of link.episodes.entries()) {
@@ -87,7 +105,7 @@ function showDetails(link) {
     item.append(entry);
     timeline.append(item);
   }
-  details.append(timeline);
+  details.append(element('h3', 'Таймлайн эпизодов', 'timeline-heading'), timeline);
 }
 
 function drawGraph() {
@@ -112,13 +130,14 @@ function drawGraph() {
   }
   segments = [];
   const edges = [...visibleLinks].sort((a, b) => Number(a.key === selectedKey) - Number(b.key === selectedKey));
+  context.lineCap = 'round';
   for (const link of edges) {
     const [a, b] = link.channels.map(channel => points.get(channel));
     const selected = link.key === selectedKey;
     context.beginPath();
     context.moveTo(a.x, a.y);
     context.lineTo(b.x, b.y);
-    context.strokeStyle = selected ? '#14664f' : '#8da9a0';
+    context.strokeStyle = selected ? '#5539be' : '#b5a6d8';
     context.lineWidth = Math.min(9, 1 + Math.sqrt(link.rankValue) * 2);
     context.stroke();
     segments.push({ a, b, key: link.key });
@@ -127,12 +146,12 @@ function drawGraph() {
     const selected = edges.at(-1)?.channels.includes(channel);
     context.beginPath();
     context.arc(point.x, point.y, selected ? 7 : 5, 0, Math.PI * 2);
-    context.fillStyle = selected ? '#14664f' : '#53746a';
+    context.fillStyle = selected ? '#5539be' : '#7f6ca7';
     context.fill();
     if (channels.length <= 24 || selected) {
       context.font = selected ? '650 12px system-ui' : '12px system-ui';
       context.textAlign = 'center';
-      context.fillStyle = '#17242c';
+      context.fillStyle = '#302449';
       const label = channel.length <= 22 ? channel : channel.slice(0, 21) + '…';
       context.fillText(label, point.x, point.y - 12, left * 1.9);
     }
@@ -150,18 +169,28 @@ function select(key) {
 
 function render() {
   if (!result) return;
-  const minimumEpisodes = get('episodes').valueAsNumber;
+  const episodes = get('episodes');
+  const minimumEpisodes = episodes.validity.valid ? episodes.valueAsNumber : 1;
   const rankByPairs = get('ranking').value === 'pairs';
   visibleLinks = result.links.filter(link => link.episode_count >= minimumEpisodes).map(link => {
     const pairCount = link.episodes.reduce((total, episode) => total + episode.matches.length, 0);
     return { ...link, pairCount, rankValue: rankByPairs ? pairCount : link.score };
   }).sort((a, b) => b.rankValue - a.rankValue);
   get('results').hidden = false;
-  const empty = get('empty');
+  const hasLinks = visibleLinks.length > 0;
+  const hasMatches = result.matches.length > 0;
   get('export').hidden = !result.matches.length;
-  empty.hidden = visibleLinks.length > 0;
-  empty.textContent = result.matches.length ? 'Нет связей при выбранном минимуме эпизодов.' : 'Совпадений в заданном окне и при выбранном пороге не найдено.';
-  canvas.hidden = !visibleLinks.length;
+  get('graph-options').hidden = !hasMatches;
+  get('graph-box').hidden = !hasLinks;
+  get('links-heading').hidden = !hasLinks;
+  get('timeline-jump').hidden = !hasLinks;
+  get('visible-count').textContent = decimal.format(visibleLinks.length);
+  get('empty').hidden = hasLinks;
+  get('empty-title').textContent = hasMatches ? 'Фильтр скрыл все связи' : 'Совпадений не найдено';
+  get('empty-hint').textContent = hasMatches
+    ? 'Уменьшите минимум эпизодов, чтобы снова увидеть найденные связи.'
+    : 'Попробуйте расширить окно или снизить порог сходства в параметрах анализа.';
+  get('reset-filter').hidden = !hasMatches;
   const buttons = get('links');
   buttons.replaceChildren();
   for (const link of visibleLinks) {
@@ -169,14 +198,14 @@ function render() {
     button.type = 'button';
     button.dataset.key = link.key;
     const ranking = rankByPairs ? 'Пар: ' + link.pairCount : 'Балл: ' + decimal.format(link.score);
-    button.append(element('span', title(link)), element('span', ranking));
+    button.append(element('span', title(link)), element('span', ranking, 'link-score'));
     button.addEventListener('click', () => select(link.key));
     buttons.append(button);
   }
   select(visibleLinks.some(link => link.key === selectedKey) ? selectedKey : visibleLinks[0]?.key);
 }
 
-canvas.addEventListener('click', event => {
+function edgeAt(event) {
   const bounds = canvas.getBoundingClientRect();
   const x = event.clientX - bounds.left;
   const y = event.clientY - bounds.top;
@@ -193,25 +222,49 @@ canvas.addEventListener('click', event => {
       closest = key;
     }
   }
-  if (closest) select(closest);
+  return closest;
+}
+canvas.addEventListener('click', event => {
+  const key = edgeAt(event);
+  if (key) select(key);
 });
+canvas.addEventListener('pointermove', event => canvas.classList.toggle('edge-hover', Boolean(edgeAt(event))));
+canvas.addEventListener('pointerleave', () => canvas.classList.remove('edge-hover'));
 new ResizeObserver(drawGraph).observe(canvas);
 
+function updateSource() {
+  const file = fileInput.files[0];
+  const name = get('file-name');
+  name.hidden = !file;
+  name.textContent = file?.name ?? '';
+  analyzeButton.hidden = !file && !demoLoaded;
+  analyzeButton.textContent = file ? 'Анализировать' : 'Пересчитать';
+}
+
 async function run(useDemo) {
-  if (!form.reportValidity()) return;
+  if (!form.checkValidity()) {
+    form.querySelector('details').open = true;
+    form.reportValidity();
+    return;
+  }
+  const file = useDemo ? null : fileInput.files[0];
+  if (!file && !useDemo && !demoLoaded) return;
   const buttons = form.querySelectorAll('button');
   for (const button of buttons) button.disabled = true;
+  fileInput.disabled = true;
   const status = get('status');
   const errors = get('errors');
   errors.hidden = true;
   errors.replaceChildren();
   get('results').hidden = true;
   result = null;
+  selectedKey = undefined;
+  status.hidden = false;
+  delete status.dataset.kind;
   status.textContent = 'Анализируем публикации…';
   try {
-    const file = get('file').files[0];
     let input;
-    if (file && !useDemo) {
+    if (file) {
       input = await file.text();
     } else {
       const response = await fetch('/data/examples/posts.jsonl');
@@ -235,13 +288,22 @@ async function run(useDemo) {
       episodeSeconds: Math.max(defaults.episodeSeconds, windowSeconds)
     };
     result = analyze(imported.posts, analysisSettings);
-    status.textContent = (file && !useDemo ? file.name : 'Синтетический пример') +
-      '    |    ' + report + '    |    Совпадений · ' + result.matches.length;
+    demoLoaded = !file;
+    get('result-source').textContent = (file?.name ?? 'Синтетический пример') +
+      ' · ' + analysisSettings.windowSeconds + ' с · порог ' + get('threshold').value + '%';
+    get('post-count').textContent = decimal.format(imported.posts.length);
+    get('channel-count').textContent = decimal.format(new Set(imported.posts.map(post => post.channel_id)).size);
+    get('match-count').textContent = decimal.format(result.matches.length);
+    get('link-count').textContent = decimal.format(result.links.length);
+    status.textContent = lines.length ? 'Пропущено строк при импорте: ' + lines.length : 'Анализ завершён.';
     render();
   } catch (error) {
+    status.dataset.kind = 'error';
     status.textContent = error.message;
   } finally {
     for (const button of buttons) button.disabled = false;
+    fileInput.disabled = false;
+    updateSource();
   }
 }
 
@@ -250,8 +312,15 @@ form.addEventListener('submit', event => {
   run(false);
 });
 get('demo').addEventListener('click', () => {
-  get('file').value = '';
+  fileInput.value = '';
+  updateSource();
   run(true);
+});
+fileInput.addEventListener('change', updateSource);
+get('reset-filter').addEventListener('click', () => {
+  get('episodes').value = '1';
+  render();
+  get('episodes').focus();
 });
 get('episodes').addEventListener('input', () => {
   if (get('episodes').validity.valid) render();

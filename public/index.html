@@ -3,48 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211a3e">
   <title>Same hashtag, same second</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" type="module"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="product">Telegram · локальный анализ</p>
-      <h1>Same hashtag, same second</h1>
-      <p class="subtitle">Повторяющиеся совпадения между публикациями разных каналов.</p>
+  <main class="workspace">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="product"><span class="signal-mark" aria-hidden="true"></span> Анализ Telegram</p>
+        <h1>Same hashtag,<br>same second</h1>
+        <p class="subtitle">Найдите похожие публикации, вышедшие почти одновременно, и проследите, какие посты связывают каналы.</p>
+      </div>
+
+      <form id="controls" class="source-panel" novalidate>
+        <h2>Начать анализ</h2>
+        <p class="source-hint">Попробуйте демо или загрузите выгрузку в формате JSONL.</p>
+        <div class="actions">
+          <button id="demo" type="button">Загрузить пример <span aria-hidden="true">↗</span></button>
+          <label class="file-action" for="file">
+            <input id="file" type="file" accept=".jsonl,.ndjson,application/x-ndjson">
+            <span>Выбрать файл</span>
+          </label>
+        </div>
+        <p id="file-name" class="file-name" hidden></p>
+        <div class="source-tools">
+          <details class="settings-panel">
+            <summary>Параметры анализа</summary>
+            <div class="settings">
+              <label>Окно, сек. <input id="window" type="number" min="0" max="86400" required value="120"></label>
+              <label>Сходство, от % <input id="threshold" type="number" min="1" max="100" required value="55"></label>
+            </div>
+          </details>
+          <button id="analyze" type="submit" class="secondary" hidden>Анализировать</button>
+        </div>
+        <p id="status" class="status" role="status" hidden></p>
+        <ul id="errors" hidden></ul>
+        <p class="privacy"><span aria-hidden="true"></span> Файлы обрабатываются в браузере</p>
+      </form>
     </header>
-    <form id="controls" class="panel">
-      <div class="source">
-        <label for="file">Выгрузка каналов · JSONL</label>
-        <input id="file" type="file" accept=".jsonl,.ndjson,application/x-ndjson">
-        <button id="demo" type="button" class="secondary">Загрузить пример</button>
+
+    <section id="results" hidden aria-label="Результаты анализа">
+      <div class="result-heading">
+        <div>
+          <h2>Обзор результатов</h2>
+          <p id="result-source" class="meta"></p>
+        </div>
+        <button id="export" type="button" class="secondary">Скачать JSON <span aria-hidden="true">↓</span></button>
       </div>
-      <div class="settings">
-        <label>Окно, секунды <input id="window" type="number" min="0" max="86400" required value="120"></label>
-        <label>Порог сходства, % <input id="threshold" type="number" min="1" max="100" required value="55"></label>
-        <label>Эпизодов в связи, от <input id="episodes" type="number" min="1" required value="1"></label>
-        <button type="submit">Анализировать</button>
+      <dl class="metrics">
+        <div><dt>Публикации</dt><dd id="post-count">0</dd></div>
+        <div><dt>Каналы</dt><dd id="channel-count">0</dd></div>
+        <div><dt>Пары постов</dt><dd id="match-count">0</dd></div>
+        <div><dt>Связи каналов</dt><dd id="link-count">0</dd></div>
+      </dl>
+      <div class="results">
+        <section class="panel graph-panel">
+          <h2>Граф каналов</h2>
+          <p class="hint">Выберите линию на графе или связь из списка.</p>
+          <div id="graph-options" class="graph-options">
+            <label>Оценивать связи
+              <select id="ranking">
+                <option value="score">По весу эпизодов</option>
+                <option value="pairs">По числу пар постов</option>
+              </select>
+            </label>
+            <label>Мин. эпизодов <input id="episodes" type="number" min="1" required value="1"></label>
+          </div>
+          <div id="graph-box" class="graph-box">
+            <canvas id="graph" role="img" aria-label="Граф совпадений между каналами"></canvas>
+            <p class="legend"><span aria-hidden="true"></span> Толщина линии показывает силу связи</p>
+          </div>
+          <div id="empty" class="empty-state" hidden>
+            <h3 id="empty-title"></h3>
+            <p id="empty-hint"></p>
+            <button id="reset-filter" class="secondary" type="button" hidden>Сбросить фильтр</button>
+          </div>
+          <h3 id="links-heading" class="links-heading">Найденные связи <span id="visible-count"></span></h3>
+          <div id="links" aria-labelledby="links-heading"></div>
+          <a id="timeline-jump" class="timeline-jump" href="#details">К таймлайну выбранной связи ↓</a>
+        </section>
+        <section class="panel detail-panel" id="details" aria-label="Подробности выбранной связи"></section>
       </div>
-      <p id="status" role="status">Загрузите файл или запустите анализ на примере.</p>
-      <ul id="errors" hidden></ul>
-    </form>
-    <section class="results" id="results" hidden aria-label="Результаты анализа">
-      <section class="panel graph-panel">
-        <h2>Граф каналов</h2>
-        <p class="hint">Выберите ребро на графе или пару в списке. Толщина ребра отражает выбранную оценку.</p>
-        <label class="ranking">Оценивать связи
-          <select id="ranking">
-            <option value="score">По весу независимых эпизодов</option>
-            <option value="pairs">По числу пар постов</option>
-          </select>
-        </label>
-        <button id="export" type="button" class="secondary">Скачать результаты JSON</button>
-        <p id="empty" hidden></p>
-        <canvas id="graph" role="img" aria-label="Граф совпадений между каналами"></canvas>
-        <div id="links" aria-label="Пары каналов"></div>
-      </section>
-      <section class="panel detail-panel" id="details" aria-label="Подробности выбранной связи"></section>
     </section>
   </main>
 </body>
