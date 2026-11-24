@@ -44,34 +44,34 @@ def read_posts(content: bytes, filename: str) -> list[Post]:
     try:
         content_text = content.decode("utf-8-sig")
     except UnicodeDecodeError as error:
-        raise ValueError("Сохраните файл в кодировке UTF-8.") from error
+        raise ValueError("Save the file as UTF-8.") from error
 
     if Path(filename).suffix.lower() == ".jsonl":
         records = []
         for line_number, line in enumerate(content_text.splitlines(), start=1):
             if line.strip():
                 try:
-                    records.append((f"Строка {line_number}", json.loads(line)))
+                    records.append((f"Line {line_number}", json.loads(line)))
                 except json.JSONDecodeError as error:
-                    raise ValueError(f"Строка {line_number}: некорректный JSON.") from error
+                    raise ValueError(f"Line {line_number}: invalid JSON.") from error
     else:
         try:
             data = json.loads(content_text)
         except json.JSONDecodeError as error:
-            raise ValueError(f"Строка {error.lineno}: некорректный JSON.") from error
+            raise ValueError(f"Line {error.lineno}: invalid JSON.") from error
         if not isinstance(data, list):
-            raise ValueError("JSON должен содержать массив публикаций.")
-        records = [(f"Публикация {number}", item) for number, item in enumerate(data, 1)]
+            raise ValueError("The JSON file must contain an array of posts.")
+        records = [(f"Post {number}", item) for number, item in enumerate(data, 1)]
 
     posts = {}
     for location, item in records:
         if not isinstance(item, dict):
-            raise ValueError(f"{location}: ожидался объект публикации.")
+            raise ValueError(f"{location}: expected a post object.")
         channel = read_id(item.get("channel_id"), "channel_id", location)
         message = read_id(item.get("message_id"), "message_id", location)
         stamp = item.get("published_at")
         if not isinstance(stamp, str):
-            raise ValueError(f"{location}: укажите published_at в формате ISO 8601.")
+            raise ValueError(f"{location}: provide published_at in ISO 8601 format.")
         try:
             published = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
             if published.utcoffset() is None:
@@ -79,18 +79,18 @@ def read_posts(content: bytes, filename: str) -> list[Post]:
             published = published.astimezone(timezone.utc)
         except (ValueError, OverflowError) as error:
             raise ValueError(
-                f"{location}: укажите published_at в ISO 8601 со смещением, например +00:00."
+                f"{location}: provide published_at in ISO 8601 with an offset, such as +00:00."
             ) from error
         text = item.get("text")
         if not isinstance(text, str):
-            raise ValueError(f"{location}: поле text должно быть строкой.")
+            raise ValueError(f"{location}: the text field must be a string.")
         posts.setdefault((channel, message), Post(channel, message, published, text))
     return list(posts.values())
 
 
 def read_id(value, field, location):
     if type(value) not in (int, str) or not str(value).strip():
-        raise ValueError(f"{location}: укажите непустое поле {field}.")
+        raise ValueError(f"{location}: provide a non-empty {field}.")
     return str(value).strip()
 
 
