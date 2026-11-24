@@ -175,11 +175,23 @@ function buildLinks(episodes, signatures) {
   }).sort((a, b) => b.score - a.score || b.episode_count - a.episode_count || a.key.localeCompare(b.key));
 }
 
+function validateDetectionOptions(options) {
+  if (!Number.isFinite(options.windowSeconds) || options.windowSeconds < 0 ||
+      !Number.isFinite(options.minSimilarity) || options.minSimilarity <= 0 || options.minSimilarity > 1) {
+    throw new RangeError('Проверьте окно сравнения и порог сходства.');
+  }
+}
+
+export function detectMatches(posts, settings = {}) {
+  const options = { ...defaults, ...settings };
+  validateDetectionOptions(options);
+  return findMatches(documents(posts), options);
+}
+
 export function analyze(posts, settings = {}) {
   const options = { ...defaults, ...settings };
-  if (!Number.isFinite(options.windowSeconds) || options.windowSeconds < 0 ||
-      !Number.isFinite(options.minSimilarity) || options.minSimilarity <= 0 || options.minSimilarity > 1 ||
-      !Number.isFinite(options.episodeSeconds) || options.episodeSeconds < options.windowSeconds) {
+  validateDetectionOptions(options);
+  if (!Number.isFinite(options.episodeSeconds) || options.episodeSeconds < options.windowSeconds) {
     throw new RangeError('Проверьте окно, порог сходства и длительность эпизода.');
   }
   const docs = documents(posts);
