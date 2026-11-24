@@ -11,16 +11,20 @@ function timestamp(value) {
   if (!date || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== datePart) {
     throw new Error('published_at должен содержать дату ISO 8601 и часовой пояс');
   }
-  return new Date(value).toISOString();
+  const utc = new Date(value).toISOString();
+  if (!/^\d{4}-/u.test(utc)) throw new Error('published_at выходит за диапазон дат UTC');
+  return utc;
 }
 
 export function readPosts(source) {
   const posts = [];
   const errors = [];
-  const seen = new Set();
+  const skipped = [];
+  const firstLineByPost = new Map();
   let duplicates = 0;
   for (const [index, line] of source.replace(/^\uFEFF/u, '').split(/\r?\n/u).entries()) {
     if (!line.trim()) continue;
+    const lineNumber = index + 1;
     try {
       const row = JSON.parse(line);
       if (!row || typeof row !== 'object' || Array.isArray(row) || typeof row.text !== 'string') {
@@ -33,15 +37,24 @@ export function readPosts(source) {
         published_at: timestamp(row.published_at)
       };
       const key = JSON.stringify([post.channel_id, post.message_id]);
-      if (seen.has(key)) {
+      const firstLine = firstLineByPost.get(key);
+      if (firstLine !== undefined) {
         duplicates++;
+        skipped.push({
+          line: lineNumber, reason: 'duplicate', firstLine,
+          message: 'дубликат поста, сохранена строка ' + firstLine
+        });
         continue;
       }
-      seen.add(key);
+      firstLineByPost.set(key, lineNumber);
       posts.push(post);
     } catch (error) {
-      errors.push({ line: index + 1, message: error instanceof SyntaxError ? 'некорректный JSON' : error.message });
+      const diagnostic = {
+        line: lineNumber, message: error instanceof SyntaxError ? 'некорректный JSON' : error.message
+      };
+      errors.push(diagnostic);
+      skipped.push({ ...diagnostic, reason: 'invalid' });
     }
   }
-  return { posts, duplicates, errors };
+  return { posts, duplicates, errors, skipped };
 }
