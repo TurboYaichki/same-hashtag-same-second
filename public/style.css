@@ -46,12 +46,13 @@ h3 { font-size: 1rem; line-height: 1.36; }
 .hero-copy, .source-panel { min-width: 0; }
 .product { color: #e2d7fb; font-size: .83rem; font-weight: 700; }
 .brand { display: flex; align-items: center; gap: clamp(13px, 2.4vw, 24px); margin-top: 14px; }
-.brand-mark {
-  position: relative; flex: 0 0 auto; width: clamp(66px, 9vw, 112px); aspect-ratio: 1;
-  border: 2px solid #e9f9cc; border-radius: 24%; overflow: hidden; background: #a7d449;
+.brand-mark, .brand-mark:hover:not(:disabled) {
+  flex: 0 0 auto; width: clamp(66px, 9vw, 112px); aspect-ratio: 1061 / 1280;
+  padding: 0; border: 1px solid #d0baf2; border-radius: 3px; background: #161124;
   box-shadow: 0 10px 28px #160d36a0;
 }
-.brand-mark img { position: absolute; width: 125%; height: auto; top: -18%; left: -7%; }
+.brand-mark:hover:not(:disabled) { border-color: #f3eaff; }
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 h1 { font-size: clamp(2.65rem, 7vw, 5.25rem); letter-spacing: -.06em; line-height: 1; }
 .subtitle { margin-top: 18px; max-width: 34rem; color: #e0d6f5; font-size: clamp(.98rem, 1.5vw, 1.12rem); }
 .source-panel {

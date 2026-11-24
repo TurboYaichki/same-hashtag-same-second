@@ -2,6 +2,14 @@ import { analyze, defaults } from '/src/analysis.js';
 import { readPosts } from '/src/import.js';
 
 const get = id => document.getElementById(id);
+const avatarToggle = get('avatar-toggle');
+const [primaryAvatar, alternateAvatar] = avatarToggle.querySelectorAll('img');
+avatarToggle.addEventListener('click', () => {
+  const showAlternate = alternateAvatar.hidden;
+  primaryAvatar.hidden = showAlternate;
+  alternateAvatar.hidden = !showAlternate;
+  avatarToggle.setAttribute('aria-pressed', String(showAlternate));
+});
 const form = get('controls');
 const fileInput = get('file');
 const analyzeButton = get('analyze');

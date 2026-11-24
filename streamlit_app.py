@@ -1,3 +1,4 @@
+from base64 import b64encode
 from pathlib import Path
 
 import altair as alt
@@ -7,7 +8,33 @@ import streamlit as st
 from channel_graph import analyze, graph_rows, group_episodes, link_matches, read_posts
 
 DEMO = Path(__file__).with_name("ui_demo.jsonl")
+ASSETS = Path(__file__).with_name("public")
 MATCH_LIMIT = 200
+
+
+def show_avatar():
+    primary, alternate = (
+        b64encode((ASSETS / name).read_bytes()).decode("ascii")
+        for name in ("petrik-avatar.jpg", "petrik-logo.jpg")
+    )
+    st.html(f"""
+        <style>
+          #petrik-avatar-switch {{
+            display: inline-grid; position: relative; width: 96px;
+            aspect-ratio: 1061 / 1280; cursor: pointer;
+          }}
+          #petrik-avatar-switch:focus-within {{ outline: 2px solid currentColor; outline-offset: 3px; }}
+          #petrik-avatar-switch input {{ position: absolute; inset: 0; opacity: 0; cursor: pointer; }}
+          #petrik-avatar-switch img {{ width: 100%; height: 100%; object-fit: contain; }}
+          #petrik-avatar-switch input:checked ~ .primary,
+          #petrik-avatar-switch input:not(:checked) ~ .alternate {{ display: none; }}
+        </style>
+        <label id="petrik-avatar-switch" title="Switch avatar">
+          <input type="checkbox" aria-label="Use alternate Pэtrik avatar">
+          <img class="primary" src="data:image/jpeg;base64,{primary}" alt="">
+          <img class="alternate" src="data:image/jpeg;base64,{alternate}" alt="">
+        </label>
+    """)
 
 
 def select_graph_link():
@@ -116,7 +143,7 @@ def show_link_details(posts, link, window):
 
 def main():
     st.set_page_config(page_title="Pэtrik", layout="wide")
-    st.image(str(Path(__file__).parent / 'public' / 'petrik-logo.jpg'), width=96)
+    show_avatar()
     st.title("Pэtrik")
     st.write("Find channels that publish identical text within a short time window.")
     with st.sidebar:

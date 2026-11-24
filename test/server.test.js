@@ -33,7 +33,7 @@ test('a fresh demo server serves the page, modules and synthetic input', { timeo
   assert.ok(Number(local.port) > 0);
 
   const assets = [
-    ['/', 'text/html', /<html lang="en">[\s\S]*<title>Pэtrik<\/title>[\s\S]*id="demo"/],
+    ['/', 'text/html', /<html lang="en">[\s\S]*<title>Pэtrik<\/title>[\s\S]*id="avatar-toggle"[\s\S]*id="demo"/],
     ['/style.css', 'text/css', /\.graph-panel|#graph/],
     ['/app.js', 'text/javascript', /fetch\('\/data\/examples\/demo-en\.jsonl'\)/],
     ['/src/analysis.js', 'text/javascript', /export function analyze/],
@@ -46,9 +46,11 @@ test('a fresh demo server serves the page, modules and synthetic input', { timeo
     assert.equal(response.headers.get('content-type')?.split(';')[0], type, path);
     assert.match(await response.text(), marker, path);
   }));
-  const logo = await fetch(new URL('/petrik-logo.jpg', local), { signal: AbortSignal.timeout(5000) });
-  assert.equal(logo.status, 200);
-  assert.equal(logo.headers.get('content-type'), 'image/jpeg');
-  const bytes = new Uint8Array(await logo.arrayBuffer());
-  assert.deepEqual([...bytes.slice(0, 3)], [0xff, 0xd8, 0xff]);
+  for (const path of ['/petrik-avatar.jpg', '/petrik-logo.jpg']) {
+    const image = await fetch(new URL(path, local), { signal: AbortSignal.timeout(5000) });
+    assert.equal(image.status, 200, path);
+    assert.equal(image.headers.get('content-type'), 'image/jpeg', path);
+    const bytes = new Uint8Array(await image.arrayBuffer());
+    assert.deepEqual([...bytes.slice(0, 3)], [0xff, 0xd8, 0xff], path);
+  }
 });
