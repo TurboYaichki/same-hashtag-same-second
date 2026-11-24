@@ -178,7 +178,7 @@ function buildLinks(episodes, signatures) {
 function validateDetectionOptions(options) {
   if (!Number.isFinite(options.windowSeconds) || options.windowSeconds < 0 ||
       !Number.isFinite(options.minSimilarity) || options.minSimilarity <= 0 || options.minSimilarity > 1) {
-    throw new RangeError('Проверьте окно сравнения и порог сходства.');
+    throw new RangeError('Check the time window and similarity threshold.');
   }
 }
 
@@ -192,7 +192,7 @@ export function analyze(posts, settings = {}) {
   const options = { ...defaults, ...settings };
   validateDetectionOptions(options);
   if (!Number.isFinite(options.episodeSeconds) || options.episodeSeconds < options.windowSeconds) {
-    throw new RangeError('Проверьте окно, порог сходства и длительность эпизода.');
+    throw new RangeError('Episode duration must be at least as long as the comparison window.');
   }
   const docs = documents(posts);
   const signatures = new Map(docs.map(doc => [doc.post, doc.signature]));

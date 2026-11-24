@@ -33,14 +33,14 @@ def show_graph(links):
         y2="y2:Q",
         size=alt.Size("matches:Q", legend=None, scale=alt.Scale(range=[5, 10])),
         tooltip=[
-            alt.Tooltip("source:N", title="Канал"),
-            alt.Tooltip("target:N", title="Связанный канал"),
-            alt.Tooltip("matches:Q", title="Совпадения"),
+            alt.Tooltip("source:N", title="Channel"),
+            alt.Tooltip("target:N", title="Linked channel"),
+            alt.Tooltip("matches:Q", title="Matches"),
         ],
     ).add_params(select_link)
     channels = alt.Chart(points).encode(**positions)
     dots = channels.mark_circle(size=220, color="#3269e9", opacity=1).encode(
-        tooltip=alt.Tooltip("channel:N", title="Канал")
+        tooltip=alt.Tooltip("channel:N", title="Channel")
     )
     labels = channels.mark_text(dy=-15, limit=180, color="#7789a6", fontSize=12).encode(
         text="channel:N"
@@ -69,14 +69,14 @@ def show_timeline(episodes):
                     "message": post.message_id,
                 }
     chart = alt.Chart(pd.DataFrame(points.values())).mark_circle(size=100).encode(
-        x=alt.X("timestamp:T", title="Время публикации (UTC)", scale=alt.Scale(type="utc")),
+        x=alt.X("timestamp:T", title="Publication time (UTC)", scale=alt.Scale(type="utc")),
         y=alt.Y("channel:N", title=None),
         color=alt.Color("channel:N", legend=None),
         tooltip=[
-            alt.Tooltip("channel:N", title="Канал"),
-            alt.Tooltip("utc:N", title="Время"),
-            alt.Tooltip("episode:Q", title="Эпизод"),
-            alt.Tooltip("message:N", title="ID поста"),
+            alt.Tooltip("channel:N", title="Channel"),
+            alt.Tooltip("utc:N", title="Time"),
+            alt.Tooltip("episode:Q", title="Episode"),
+            alt.Tooltip("message:N", title="Post ID"),
         ],
     ).properties(height=130).interactive(bind_y=False)
     st.altair_chart(chart, width="stretch")
@@ -85,54 +85,55 @@ def show_timeline(episodes):
 def show_link_details(posts, link, window):
     matches = link_matches(posts, link, window, MATCH_LIMIT)
     episodes = group_episodes(matches)
-    st.subheader("Таймлайн публикаций")
+    st.subheader("Post timeline")
     if link.matches > len(matches):
-        st.info(f"Показаны первые {len(matches)} из {link.matches} пар по времени поздней публикации.")
-    st.caption("Демо объединяет пары с одинаковым текстом и пересекающимися интервалами.")
+        st.info(f"Showing the first {len(matches)} of {link.matches} pairs by the later publication time.")
+    st.caption("The demo groups identical text pairs whose time intervals overlap.")
     show_timeline(episodes)
 
     episode_by_label = {
-        f"{number} · {time_label(episode[0].start)} · пар: {len(episode)}": episode
+        f"{number} · {time_label(episode[0].start)} · pairs: {len(episode)}": episode
         for number, episode in enumerate(episodes, 1)
     }
-    selected_episode = st.selectbox("Эпизод", list(episode_by_label))
-    st.subheader("Признаки совпадения")
+    selected_episode = st.selectbox("Episode", list(episode_by_label))
+    st.subheader("Match evidence")
     st.caption(
-        f"Балл 1,0 означает точное совпадение текста после нормализации регистра и пробелов. "
-        f"В анализ попадают пары с разницей до {window} сек."
+        f"A score of 1.0 means the text matches after case and whitespace normalization. "
+        f"Posts in a pair may be up to {window} seconds apart."
     )
     for index, match in enumerate(episode_by_label[selected_episode], 1):
         with st.expander(
-            f"Пара {index} · разница {match.delta_seconds:g} сек. · балл 1,0",
+            f"Pair {index} · {match.delta_seconds:g} s apart · score 1.0",
             expanded=index == 1,
         ):
             columns = st.columns(2)
             for column, post in zip(columns, (match.source, match.target)):
                 with column:
-                    st.text(f"{post.channel} · пост {post.message_id}")
+                    st.text(f"{post.channel} · post {post.message_id}")
                     st.caption(time_label(post.published_at))
                     st.text(post.text)
 
 
 def main():
-    st.set_page_config(page_title="Same hashtag, same second", layout="wide")
-    st.title("Same hashtag, same second")
-    st.write("Найдите каналы, которые публикуют одинаковые тексты с небольшим интервалом.")
+    st.set_page_config(page_title="Pэtrik", layout="wide")
+    st.image(str(Path(__file__).parent / 'public' / 'petrik-logo.jpg'), width=96)
+    st.title("Pэtrik")
+    st.write("Find channels that publish identical text within a short time window.")
     with st.sidebar:
-        source = st.radio("Источник", ["Демо", "Загрузить файл"])
+        source = st.radio("Source", ["Demo", "Upload a file"])
         uploaded = None
-        if source == "Загрузить файл":
+        if source == "Upload a file":
             uploaded = st.file_uploader(
-                "Выгрузка проекта",
+                "Post export",
                 type=["jsonl", "json"],
                 max_upload_size=5,
-                help="Поля: channel_id, message_id, published_at (со смещением UTC), text.",
+                help="Fields: channel_id, message_id, published_at (with a UTC offset), text.",
             )
-        window = st.slider("Максимальный интервал, сек.", 5, 300, 60, step=5)
-        run = st.button("Запустить анализ", type="primary")
+        window = st.slider("Maximum time gap (s)", 5, 300, 60, step=5)
+        run = st.button("Run analysis", type="primary")
 
-    if source == "Загрузить файл" and uploaded is None:
-        st.info("Загрузите файл с публикациями в формате JSONL или JSON.")
+    if source == "Upload a file" and uploaded is None:
+        st.info("Upload a JSONL or JSON file containing posts.")
         return
 
     raw, name = (DEMO.read_bytes(), DEMO.name) if uploaded is None else (
@@ -144,7 +145,7 @@ def main():
             posts = read_posts(raw, name)
         except ValueError as error:
             st.session_state.pop("analysis", None)
-            st.error(f"Ошибка импорта. {error}")
+            st.error(f"Import failed. {error}")
             return
         channels, links = analyze(posts, window)
         st.session_state.analysis = (source, name, raw, window, posts, channels, links)
@@ -152,27 +153,27 @@ def main():
 
     result = st.session_state.get("analysis")
     if result is None or result[:4] != (source, name, raw, window):
-        st.info("Нажмите «Запустить анализ», чтобы построить граф.")
+        st.info("Select Run analysis to build the graph.")
         return
 
     _, _, _, _, posts, channels, links = result
     st.caption(
-        "Данные: синтетический пример." if source == "Демо" else f"Данные: {name}."
+        "Source: demo dataset." if source == "Demo" else f"Source: {name}."
     )
     summary = st.columns(3)
-    summary[0].metric("Публикации", len(posts))
-    summary[1].metric("Каналы", len(channels))
-    summary[2].metric("Связи до фильтрации", len(links))
+    summary[0].metric("Posts", len(posts))
+    summary[1].metric("Channels", len(channels))
+    summary[2].metric("Links before filtering", len(links))
 
     if not links:
-        st.info("Совпадений в заданном интервале нет.")
+        st.info("No matches in the selected time window.")
         return
 
     left, right = st.columns(2)
     selected = left.multiselect(
-        "Связи с выбранными каналами", channels, help="Пустой список показывает все каналы."
+        "Links involving selected channels", channels, help="Leave empty to show all channels."
     )
-    threshold = right.number_input("Минимум совпадений на связь", min_value=1, value=1)
+    threshold = right.number_input("Minimum matches per link", min_value=1, value=1)
     visible = [
         link for link in links
         if link.matches >= threshold and (
@@ -180,17 +181,17 @@ def main():
         )
     ]
     if not visible:
-        st.info("Нет связей, подходящих под фильтры.")
+        st.info("No links match the filters.")
         return
 
-    st.subheader("Граф каналов")
-    st.caption("Нажмите на линию или выберите связь в списке. Толщина линии показывает число пар.")
+    st.subheader("Channel graph")
+    st.caption("Select a line on the graph or a link from the list. Thicker lines indicate more post pairs.")
     if len(visible) > 300:
-        st.info("На графе показаны 300 связей с наибольшим числом совпадений. Полный список — в таблице.")
+        st.info("The graph shows the 300 links with the most matches. The table lists all links.")
     show_graph(visible[:300])
     st.dataframe(
         [
-            {"Канал": item.source, "Связанный канал": item.target, "Совпадения": item.matches}
+            {"Channel": item.source, "Linked channel": item.target, "Matches": item.matches}
             for item in visible
         ],
         hide_index=True,
@@ -200,7 +201,7 @@ def main():
     if st.session_state.get("selected_link") not in by_pair:
         st.session_state.selected_link = next(iter(by_pair))
     pair = st.selectbox(
-        "Связь для просмотра", list(by_pair), key="selected_link",
+        "Link to inspect", list(by_pair), key="selected_link",
         format_func=lambda item: f"{item[0]} ↔ {item[1]}",
     )
     show_link_details(posts, by_pair[pair], window)

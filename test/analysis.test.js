@@ -52,23 +52,31 @@ test('same story contributes once, even when its text is copied on another day',
   assert.equal(links[0].score, 1);
 });
 
-test('demo ranks recurring synchronization above a widespread forwarded news item', async () => {
-  const input = await readFile(new URL('../data/examples/posts.jsonl', import.meta.url), 'utf8');
-  const { posts, errors } = readPosts(input);
-  const { links, episodes } = analyze(posts);
-  assert.equal(errors.length, 0);
-  assert.equal(episodes.length, 4);
-  assert.equal(links[0].episode_count, 3);
-  assert.equal(links[0].dates.length, 3);
-  assert.equal(links[0].score, 3);
-  assert.equal(links[0].episodes.flatMap(episode => episode.matches).length, 4);
-  const sharedNews = links.find(link => link.channels.join('/') === 'Вечерний выпуск/Утренний дайджест');
-  assert.equal(sharedNews.episodes[0].matches.length, 9);
-  assert.equal(sharedNews.episode_count, 1);
-  assert.equal(sharedNews.score, 0.25);
-  assert.ok(links.slice(1).every(link => link.episode_count === 1 && link.score === 0.25));
-  assert.ok(links.every(link => link.channels.every(channel => !['Садовый календарь', 'Шахматный клуб'].includes(channel))));
-});
+for (const [file, recurring, forwarded, independent] of [
+  ['posts.jsonl', ['Городская сводка', 'Север · сегодня'], 'Вечерний выпуск/Утренний дайджест', ['Садовый календарь', 'Шахматный клуб']],
+  ['demo-en.jsonl', ['City Dispatch', 'Northside Today'], 'Evening Bulletin/Morning Digest', ['Garden Calendar', 'Chess Club']]
+]) {
+  test(file + ' ranks recurring synchronization above a widespread forwarded news item', async () => {
+    const input = await readFile(new URL('../data/examples/' + file, import.meta.url), 'utf8');
+    const { posts, errors } = readPosts(input);
+    const { matches, links, episodes } = analyze(posts);
+    assert.equal(errors.length, 0);
+    assert.equal(posts.length, 17);
+    assert.equal(matches.length, 26);
+    assert.equal(episodes.length, 4);
+    assert.deepEqual(links[0].channels, recurring);
+    assert.equal(links[0].episode_count, 3);
+    assert.equal(links[0].dates.length, 3);
+    assert.equal(links[0].score, 3);
+    assert.equal(links[0].episodes.flatMap(episode => episode.matches).length, 4);
+    const sharedNews = links.find(link => link.channels.join('/') === forwarded);
+    assert.equal(sharedNews.episodes[0].matches.length, 9);
+    assert.equal(sharedNews.episode_count, 1);
+    assert.equal(sharedNews.score, 0.25);
+    assert.ok(links.slice(1).every(link => link.episode_count === 1 && link.score === 0.25));
+    assert.ok(links.every(link => link.channels.every(channel => !independent.includes(channel))));
+  });
+}
 
 test('zero-width window compares texts published at the same instant', () => {
   const first = post('A', '1', '01T00:00:00', 'пожарная тревога');

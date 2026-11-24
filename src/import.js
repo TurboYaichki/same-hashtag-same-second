@@ -1,7 +1,7 @@
 const id = value => {
   if (typeof value === 'string' && value.trim()) return value.trim();
   if (Number.isSafeInteger(value)) return String(value);
-  throw new Error('ожидается непустой ID');
+  throw new Error('Expected a non-empty ID');
 };
 
 function timestamp(value) {
@@ -9,10 +9,10 @@ function timestamp(value) {
   const datePart = typeof value === 'string' && value.match(iso)?.[1];
   const date = datePart && new Date(datePart);
   if (!date || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== datePart) {
-    throw new Error('published_at должен содержать дату ISO 8601 и часовой пояс');
+    throw new Error('published_at must contain an ISO 8601 date and time zone');
   }
   const utc = new Date(value).toISOString();
-  if (!/^\d{4}-/u.test(utc)) throw new Error('published_at выходит за диапазон дат UTC');
+  if (!/^\d{4}-/u.test(utc)) throw new Error('published_at is outside the supported UTC date range');
   return utc;
 }
 
@@ -28,7 +28,7 @@ export function readPosts(source) {
     try {
       const row = JSON.parse(line);
       if (!row || typeof row !== 'object' || Array.isArray(row) || typeof row.text !== 'string') {
-        throw new Error('ожидается объект со строковым полем text');
+        throw new Error('Expected an object with a text string');
       }
       const post = {
         ...row,
@@ -42,7 +42,7 @@ export function readPosts(source) {
         duplicates++;
         skipped.push({
           line: lineNumber, reason: 'duplicate', firstLine,
-          message: 'дубликат поста, сохранена строка ' + firstLine
+          message: 'Duplicate post; kept line ' + firstLine
         });
         continue;
       }
@@ -50,7 +50,7 @@ export function readPosts(source) {
       posts.push(post);
     } catch (error) {
       const diagnostic = {
-        line: lineNumber, message: error instanceof SyntaxError ? 'некорректный JSON' : error.message
+        line: lineNumber, message: error instanceof SyntaxError ? 'Invalid JSON' : error.message
       };
       errors.push(diagnostic);
       skipped.push({ ...diagnostic, reason: 'invalid' });

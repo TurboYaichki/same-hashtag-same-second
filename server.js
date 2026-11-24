@@ -4,9 +4,11 @@ import { readFile } from 'node:fs/promises';
 const routes = new Map([
   ['/', ['public/index.html', 'text/html; charset=utf-8']],
   ['/style.css', ['public/style.css', 'text/css; charset=utf-8']],
+  ['/petrik-logo.jpg', ['public/petrik-logo.jpg', 'image/jpeg']],
   ['/app.js', ['public/app.js', 'text/javascript; charset=utf-8']],
   ['/src/analysis.js', ['src/analysis.js', 'text/javascript; charset=utf-8']],
   ['/src/import.js', ['src/import.js', 'text/javascript; charset=utf-8']],
+  ['/data/examples/demo-en.jsonl', ['data/examples/demo-en.jsonl', 'application/x-ndjson; charset=utf-8']],
   ['/data/examples/posts.jsonl', ['data/examples/posts.jsonl', 'application/x-ndjson; charset=utf-8']]
 ]);
 
