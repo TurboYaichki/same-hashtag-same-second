@@ -65,7 +65,7 @@ function showDetails(link) {
   details.hidden = !link;
   details.replaceChildren();
   if (!link) return;
-  const summary = 'Независимых эпизодов · ' + link.episode_count + '    |    Дней UTC · ' + link.dates.length +
+  const summary = 'Пар постов · ' + link.pairCount + '    |    Независимых эпизодов · ' + link.episode_count + '    |    Дней UTC · ' + link.dates.length +
     '    |    Балл связи · ' + decimal.format(link.score);
   details.append(element('h2', title(link)), element('p', summary, 'meta'));
   details.append(element('p', 'Балл суммирует веса эпизодов. У массовой новости и пересылок из общего источника вес ниже. Совпадения служат сигналом для ручной проверки.', 'hint'));
@@ -119,7 +119,7 @@ function drawGraph() {
     context.moveTo(a.x, a.y);
     context.lineTo(b.x, b.y);
     context.strokeStyle = selected ? '#14664f' : '#8da9a0';
-    context.lineWidth = Math.min(9, 1 + Math.sqrt(link.score) * 2);
+    context.lineWidth = Math.min(9, 1 + Math.sqrt(link.rankValue) * 2);
     context.stroke();
     segments.push({ a, b, key: link.key });
   }
@@ -150,7 +150,12 @@ function select(key) {
 
 function render() {
   if (!result) return;
-  visibleLinks = result.links.filter(link => link.episode_count >= get('episodes').valueAsNumber);
+  const minimumEpisodes = get('episodes').valueAsNumber;
+  const rankByPairs = get('ranking').value === 'pairs';
+  visibleLinks = result.links.filter(link => link.episode_count >= minimumEpisodes).map(link => {
+    const pairCount = link.episodes.reduce((total, episode) => total + episode.matches.length, 0);
+    return { ...link, pairCount, rankValue: rankByPairs ? pairCount : link.score };
+  }).sort((a, b) => b.rankValue - a.rankValue);
   get('results').hidden = false;
   const empty = get('empty');
   get('export').hidden = !result.matches.length;
@@ -163,7 +168,8 @@ function render() {
     const button = element('button', '', 'link');
     button.type = 'button';
     button.dataset.key = link.key;
-    button.append(element('span', title(link)), element('span', decimal.format(link.score) + ' балла'));
+    const ranking = rankByPairs ? 'Пар: ' + link.pairCount : 'Балл: ' + decimal.format(link.score);
+    button.append(element('span', title(link)), element('span', ranking));
     button.addEventListener('click', () => select(link.key));
     buttons.append(button);
   }
@@ -248,6 +254,10 @@ get('demo').addEventListener('click', () => {
 });
 get('episodes').addEventListener('input', () => {
   if (get('episodes').validity.valid) render();
+});
+get('ranking').addEventListener('change', () => {
+  selectedKey = undefined;
+  render();
 });
 get('export').addEventListener('click', () => {
   if (!result) return;
