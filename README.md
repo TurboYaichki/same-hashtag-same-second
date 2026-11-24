@@ -4,7 +4,7 @@
 
 Первый прототип: загрузка файла → поиск похожих постов из разных каналов → граф и таймлайн → просмотр исходных совпадений. Весь сценарий запускается на ноутбуке. Повторяющиеся совпадения — сигнал для ручной проверки.
 
-[План на 48 часов](PROJECT_PLAN.md) · [Задачи команды](https://github.com/TurboYaichki/same-hashtag-same-second/issues) · [Гайд для Codex](AGENTS.md)
+[План на 48 часов](PROJECT_PLAN.md) · [Задачи команды](https://github.com/TurboYaichki/same-hashtag-same-second/issues) · [Гайд для Codex](AGENTS.md) · [Хендоф интеграции](HANDOFF.md)
 
 ## Локальный запуск анализа эпизодов
 
