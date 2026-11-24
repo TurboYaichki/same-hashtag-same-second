@@ -9,6 +9,7 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Post:
     channel: str
+    message_id: str
     published_at: datetime
     text: str
 
@@ -18,6 +19,24 @@ class Link:
     source: str
     target: str
     matches: int
+
+
+@dataclass(frozen=True)
+class Match:
+    source: Post
+    target: Post
+
+    @property
+    def start(self) -> datetime:
+        return min(self.source.published_at, self.target.published_at)
+
+    @property
+    def end(self) -> datetime:
+        return max(self.source.published_at, self.target.published_at)
+
+    @property
+    def delta_seconds(self) -> float:
+        return (self.end - self.start).total_seconds()
 
 
 def read_posts(content: bytes, filename: str) -> list[Post]:
@@ -65,7 +84,7 @@ def read_posts(content: bytes, filename: str) -> list[Post]:
         text = item.get("text")
         if not isinstance(text, str):
             raise ValueError(f"{location}: поле text должно быть строкой.")
-        posts.setdefault((channel, message), Post(channel, published, text))
+        posts.setdefault((channel, message), Post(channel, message, published, text))
     return list(posts.values())
 
 
@@ -75,11 +94,15 @@ def read_id(value, field, location):
     return str(value).strip()
 
 
+def normalize_text(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
 def analyze(posts: list[Post], window: int) -> tuple[list[str], list[Link]]:
     """Temporary adapter: count identical text pairs in a rolling time window."""
     by_text = defaultdict(list)
     for post in posts:
-        normalized = " ".join(post.text.casefold().split())
+        normalized = normalize_text(post.text)
         if normalized:
             by_text[normalized].append(post)
 
@@ -104,6 +127,52 @@ def analyze(posts: list[Post], window: int) -> tuple[list[str], list[Link]]:
         counts.items(), key=lambda item: (-item[1], item[0])
     )]
     return channels, links
+
+
+def link_matches(posts: list[Post], link: Link, window: int, limit: int) -> list[Match]:
+    """Return up to limit pairs for one link in order of their later timestamp."""
+    selected = sorted(
+        (post for post in posts if post.channel in (link.source, link.target)),
+        key=lambda post: post.published_at,
+    )
+    active = defaultdict(deque)
+    matches = []
+    for post in selected:
+        normalized = normalize_text(post.text)
+        if not normalized:
+            continue
+        is_source = post.channel == link.source
+        opposite = link.target if is_source else link.source
+        candidates = active[normalized, opposite]
+        while candidates and (post.published_at - candidates[0].published_at).total_seconds() > window:
+            candidates.popleft()
+        for previous in candidates:
+            matches.append(Match(post, previous) if is_source else Match(previous, post))
+            if len(matches) >= limit:
+                return matches
+        active[normalized, post.channel].append(post)
+    return matches
+
+
+def group_episodes(matches: list[Match]) -> list[list[Match]]:
+    """Group overlapping match intervals for the same text in the demo."""
+    by_text = defaultdict(list)
+    for match in matches:
+        by_text[normalize_text(match.source.text)].append(match)
+
+    episodes = []
+    for group in by_text.values():
+        episode = []
+        end = None
+        for match in sorted(group, key=lambda pair: (pair.start, pair.end)):
+            if end is not None and match.start > end:
+                episodes.append(episode)
+                episode = []
+                end = None
+            episode.append(match)
+            end = match.end if end is None else max(end, match.end)
+        episodes.append(episode)
+    return sorted(episodes, key=lambda episode: episode[0].start)
 
 
 def graph_rows(links: list[Link]) -> tuple[list[dict], list[dict]]:
