@@ -221,11 +221,12 @@ async function run(useDemo) {
     const imported = readPosts(input);
     const report = 'Постов · ' + imported.posts.length + '    |    Дубликатов · ' + imported.duplicates +
       '    |    Ошибок · ' + imported.errors.length;
-    for (const error of imported.errors.slice(0, 8)) {
-      errors.append(element('li', 'Строка ' + error.line + ' · ' + error.message));
+    const lines = imported.skipped;
+    for (const row of lines.slice(0, 8)) {
+      errors.append(element('li', 'Строка ' + row.line + ' · ' + row.message));
     }
-    if (imported.errors.length > 8) errors.append(element('li', 'Остальных ошибок · ' + (imported.errors.length - 8)));
-    errors.hidden = !imported.errors.length;
+    if (lines.length > 8) errors.append(element('li', 'Других пропущенных строк · ' + (lines.length - 8)));
+    errors.hidden = !lines.length;
     if (!imported.posts.length) throw new Error('В файле нет корректных публикаций. ' + report);
     const windowSeconds = get('window').valueAsNumber;
     analysisSettings = {
