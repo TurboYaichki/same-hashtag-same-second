@@ -8,7 +8,7 @@
 
 ## Как работать в команде
 
-1. Клонируйте репозиторий: `git clone https://github.com/0kura018/same-hashtag-same-second.git`.
+1. Клонируйте репозиторий: `git clone https://github.com/TurboYaichki/same-hashtag-same-second.git`.
 2. Обновите `main` и создайте ветку для своей задачи, например `git switch -c feat/import-posts`.
 3. Отправьте ветку в GitHub и откройте pull request в `main`. Попросите одного участника проверить изменения.
 4. Храните реальные выгрузки и медиа локально в `data/raw/`. В репозиторий добавляйте небольшие синтетические примеры.
