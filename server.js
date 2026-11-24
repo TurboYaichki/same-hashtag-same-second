@@ -12,7 +12,7 @@ const routes = new Map([
 
 const host = '127.0.0.1';
 const port = Number(process.env.PORT ?? 3000);
-createServer(async (request, response) => {
+const server = createServer(async (request, response) => {
   const route = routes.get(request.url.split('?')[0]);
   if (!route || request.method !== 'GET') {
     response.writeHead(404).end();
@@ -31,4 +31,5 @@ createServer(async (request, response) => {
     console.error(error);
     response.writeHead(500).end();
   }
-}).listen(port, host, () => console.log('http://' + host + ':' + port));
+});
+server.listen(port, host, () => console.log('http://' + host + ':' + server.address().port));
